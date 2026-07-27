@@ -6,6 +6,7 @@ dist
 .trae/
 artifacts/
 .env
+.env.before-*
 .pnpm-store
 .env.local
 .env.development.local
@@ -16,3 +17,6 @@ tsconfig.tsbuildinfo
 /addons/
 /uploads/
 /backups/
+docker-compose.yml.before-*
+.rhex-commit
+.rhex-image-digest
