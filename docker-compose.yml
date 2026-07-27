@@ -5,8 +5,8 @@ x-app-environment: &app-environment
   REDIS_DB: ${REDIS_DB:-}
 
 x-app-service: &app-service
-  image: ghcr.io/lovedevpanda/rhex:latest
-  pull_policy: always
+  image: rhex-auth-showcase:20260727-persona-v2
+  pull_policy: never
   init: true
   env_file:
     - .env
@@ -24,7 +24,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
       TZ: ${TZ:-Asia/Shanghai}
     ports:
-      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-15432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql
     healthcheck:
@@ -50,7 +50,7 @@ services:
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD:-}
     ports:
-      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+      - "127.0.0.1:${REDIS_PORT:-16379}:6379"
     volumes:
       - redis_data:/data
     healthcheck:
@@ -112,7 +112,7 @@ services:
       setup:
         condition: service_completed_successfully
     ports:
-      - "${PORT:-3000}:${PORT:-3000}"
+      - "127.0.0.1:${PORT:-18084}:${PORT:-18084}"
     command: ["pnpm", "run", "start"]
 
   worker:
