@@ -2,9 +2,6 @@ name: Publish Docker Image
 
 on:
   push:
-    branches:
-      - main
-      - master
     tags:
       - "v*"
   workflow_dispatch:
@@ -21,6 +18,8 @@ jobs:
   quality:
     name: Quality gates
     runs-on: ubuntu-latest
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
 
     steps:
       - name: Checkout repository
