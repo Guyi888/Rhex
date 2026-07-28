@@ -5,8 +5,8 @@ x-app-environment: &app-environment
   REDIS_DB: ${REDIS_DB:-}
 
 x-app-service: &app-service
-  image: rhex-auth-showcase:20260727-persona-v2
-  pull_policy: never
+  image: ghcr.io/guyi888/rhex-miya@sha256:9e3c738dac2456e2d28ae848300d2d529334debd4df424c049668545f8c4e183
+  pull_policy: missing
   init: true
   env_file:
     - .env
