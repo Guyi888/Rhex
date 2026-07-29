@@ -30,8 +30,8 @@ test("accepts the public origin forwarded by the reverse proxy", () => {
 
 test("registers only native editor and public API capabilities", async () => {
   const registrations = { publicApis: [], providers: [] }
-  const module = await import("../dist/server.mjs")
-  await module.default.setup({
+  const addonModule = await import("../dist/server.mjs")
+  await addonModule.default.setup({
     registerPublicApi(item) { registrations.publicApis.push(item) },
     registerProvider(item) { registrations.providers.push(item) },
   })
