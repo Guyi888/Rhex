@@ -1,0 +1,35 @@
+{
+  "id": "miya-oss-video",
+  "name": "OSS 视频上传",
+  "version": "1.0.6",
+  "description": "在 Rhex 原生编辑器中上传 MP4，并使用站点已配置的 OSS 存储与原生视频播放器。",
+  "author": "Miya",
+  "enabled": true,
+  "entry": {
+    "server": "dist/server.mjs"
+  },
+  "permissions": [
+    "api:public",
+    "provider:register",
+    "database:orm"
+  ],
+  "provides": {
+    "publicApis": [
+      "config",
+      "resolve"
+    ],
+    "providers": [
+      "oss-video-toolbar"
+    ]
+  },
+  "dependencies": {
+    "addons": [],
+    "conflicts": [
+      "miya-local-video",
+      "miya-stream-video"
+    ]
+  },
+  "install": {
+    "requiresRestart": false
+  }
+}
