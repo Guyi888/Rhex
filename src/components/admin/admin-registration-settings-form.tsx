@@ -267,8 +267,8 @@ export function AdminRegistrationSettingsForm({
               label="登录/注册页展示文字"
               value={draft.authPageShowcaseText}
               onChange={(value) => updateDraftField("authPageShowcaseText", value)}
-              placeholder="如 大马 华人圈"
-              description="仅用于左侧 TrueFocus 动画；用空格分隔需要逐词切换的内容，不会改变浏览器标题。"
+              placeholder="如 Rhex 社区"
+              description="仅用于左侧动画；用空格分隔需要逐词切换的内容，不会改变浏览器标题。"
             />
             <AdminBooleanSelectField label="显示邀请码输入框" checked={draft.registerInviteCodeEnabled} onChange={(value) => updateDraftField("registerInviteCodeEnabled", value)} />
             <AdminBooleanSelectField label="注册必须邀请码" checked={draft.registrationRequireInviteCode} onChange={(value) => updateDraftField("registrationRequireInviteCode", value)} />
