@@ -5,7 +5,7 @@ x-app-environment: &app-environment
   REDIS_DB: ${REDIS_DB:-}
 
 x-app-service: &app-service
-  image: ghcr.io/guyi888/rhex-miya@sha256:9e3c738dac2456e2d28ae848300d2d529334debd4df424c049668545f8c4e183
+  image: ghcr.io/guyi888/rhex-miya@sha256:02deb26db5d18574149ed729175c0eda9ee880d362afe414dbe7a1854dc2ab71
   pull_policy: missing
   init: true
   env_file:
