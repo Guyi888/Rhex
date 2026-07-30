@@ -108,9 +108,7 @@ export async function generateMetadata(props: PageProps<"/posts/[slug]">): Promi
   const [post, settings] = await Promise.all([getPostSeoBySlug(params.slug), getSiteSettings()])
 
   if (!post) {
-    return {
-      title: `帖子不存在 - ${settings.siteName}`,
-    }
+    notFound()
   }
 
   const canonicalPath = getCanonicalPostPath(post, { mode: settings.postLinkDisplayMode })
@@ -127,11 +125,13 @@ export async function generateMetadata(props: PageProps<"/posts/[slug]">): Promi
       description: post.description,
       type: "article",
       url: canonicalPath,
+      images: [{ url: post.coverImage || settings.siteLogoPath || settings.siteIconPath || "/icon.svg", alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.description,
+      images: [post.coverImage || settings.siteLogoPath || settings.siteIconPath || "/icon.svg"],
     },
   }
 }

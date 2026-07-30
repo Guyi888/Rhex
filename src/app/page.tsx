@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     return generateAddonHomeFeedMetadata(defaultAddonTab.slug, "/")
   }
 
-  return generateHomeFeedMetadata("latest")
+  return generateHomeFeedMetadata("latest", "/")
 }
 
 export default async function HomePage() {

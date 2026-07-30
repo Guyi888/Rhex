@@ -4,7 +4,7 @@ import { headers } from "next/headers"
 import { executeAddonAsyncWaterfallHook } from "@/addons-host/runtime/hooks"
 import { getBoards } from "@/lib/boards"
 import { getPostPath } from "@/lib/post-links"
-import { getHomepagePosts } from "@/lib/posts"
+import { findSitemapPosts } from "@/db/post-queries"
 import { toAbsoluteSiteUrl } from "@/lib/site-origin"
 import { getSiteSettings } from "@/lib/site-settings"
 import { getZones } from "@/lib/zones"
@@ -14,7 +14,7 @@ import { getZones } from "@/lib/zones"
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await headers()
 
-  const [boards, posts, zones, settings] = await Promise.all([getBoards(), getHomepagePosts(), getZones(), getSiteSettings()])
+  const [boards, posts, zones, settings] = await Promise.all([getBoards(), findSitemapPosts(), getZones(), getSiteSettings()])
 
   const boardUrls = await Promise.all(boards.map(async (board) => ({
     url: await toAbsoluteSiteUrl(`/boards/${board.slug}`),
@@ -32,6 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: await toAbsoluteSiteUrl(getPostPath(post, { mode: settings.postLinkDisplayMode })),
     changeFrequency: "weekly" as const,
     priority: 0.9,
+    lastModified: post.updatedAt,
   })))
 
 

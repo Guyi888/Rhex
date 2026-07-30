@@ -22,7 +22,7 @@ import {
 import { listAddonSurfaceOverrideDescriptors } from "@/lib/addon-surface-overrides"
 import { getPublishedCustomPageFooterHiddenPaths } from "@/lib/custom-pages"
 import { hasDatabaseUrl } from "@/lib/db-status"
-import { DEFAULT_SITE_ICON_PATH, resolveSiteIconPath } from "@/lib/site-branding"
+import { DEFAULT_SITE_ICON_PATH, resolveSiteIconPath, resolveSiteShareImagePath } from "@/lib/site-branding"
 import { defaultSiteSettingsCreateInput } from "@/lib/site-settings-defaults"
 import { getConfiguredSiteOrigin } from "@/lib/site-origin"
 import { getSiteSettings } from "@/lib/site-settings"
@@ -50,6 +50,7 @@ function buildMetadataFromSettings(settings: {
   const rssUrl = "/rss.xml"
   const configuredSiteOrigin = getConfiguredSiteOrigin()
   const resolvedSiteIconPath = resolveSiteIconPath(settings.siteIconPath ?? DEFAULT_SITE_ICON_PATH)
+  const resolvedSiteShareImagePath = resolveSiteShareImagePath(settings.siteLogoPath, settings.siteIconPath)
   const supportsAppleIcon = !/\.svg(?:$|[?#])/i.test(resolvedSiteIconPath)
 
   return {
@@ -71,6 +72,18 @@ function buildMetadataFromSettings(settings: {
       types: {
         "application/rss+xml": rssUrl,
       },
+    },
+    openGraph: {
+      title: `${settings.siteName} - ${settings.siteSlogan}`,
+      description: settings.siteDescription,
+      type: "website",
+      images: [{ url: resolvedSiteShareImagePath, alt: settings.siteName }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${settings.siteName} - ${settings.siteSlogan}`,
+      description: settings.siteDescription,
+      images: [resolvedSiteShareImagePath],
     },
   }
 }

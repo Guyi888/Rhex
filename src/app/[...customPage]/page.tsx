@@ -30,10 +30,7 @@ export async function generateMetadata({ params }: CustomPageRouteProps): Promis
   ])
 
   if (!page) {
-    return {
-      title: settings.siteName,
-      description: settings.siteDescription,
-    }
+    notFound()
   }
 
   const description = stripCustomPageHtmlToText(page.htmlContent, 120) || settings.siteDescription

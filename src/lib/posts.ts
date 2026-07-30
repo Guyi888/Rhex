@@ -9,6 +9,7 @@ import type { AnonymousDisplayIdentity } from "@/lib/post-anonymous"
 import { getAnonymousMaskDisplayIdentity } from "@/lib/post-anonymous"
 
 import { getPublicPostContentText, parsePostContentDocument } from "@/lib/post-content"
+import { resolvePostCoverImage } from "@/lib/post-cover"
 import {
   getPostDetailDataCacheTag,
   getPostDetailSlugCacheTag,
@@ -111,6 +112,7 @@ export interface PostSeoData {
   slug: string
   title: string
   description: string
+  coverImage: string | null
 }
 
 
@@ -536,6 +538,7 @@ async function readPostSeoBySlug(slug: string): Promise<PostSeoData | null> {
     slug: post.slug,
     title: post.title,
     description: post.summary?.trim() || fallbackDescription,
+    coverImage: resolvePostCoverImage(post.content, post.coverPath),
   }
 }
 

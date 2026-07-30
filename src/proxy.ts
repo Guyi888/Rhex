@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server"
 
 import { buildUnauthorizedResponse, getSessionFromRequest, isProtectedPath } from "@/lib/auth-guards"
+import { isMalformedEncodedPathname } from "@/lib/encoded-pathname"
 import { isForumContentPath } from "@/lib/forum-access-guard"
 import { buildHomeFeedHref, normalizeHomeFeedSort, parseHomeFeedPage, type HomeFeedSort } from "@/lib/home-feed-route"
 import { RHEX_PATHNAME_HEADER } from "@/lib/request-context-headers"
@@ -61,6 +62,10 @@ async function isForumBrowseProtectedPath(pathname: string) {
 }
 
 export async function proxy(request: NextRequest) {
+  if (isMalformedEncodedPathname(request.nextUrl.pathname)) {
+    return new NextResponse("Not Found", { status: 404 })
+  }
+
   const legacyHomeFeedRedirect = redirectLegacyHomeFeedPageQuery(request)
   if (legacyHomeFeedRedirect) {
     return legacyHomeFeedRedirect

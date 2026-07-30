@@ -4,6 +4,7 @@ import { findBoardRssPosts, findRssPosts, RSS_POST_LIMIT, type RssPostRecord, fi
 import { getAnonymousMaskDisplayIdentity } from "@/lib/post-anonymous"
 import { getCanonicalPostPath } from "@/lib/post-links"
 import { getPublicPostContentText } from "@/lib/post-content"
+import { renderMarkdown } from "@/lib/markdown/render"
 import { getSiteSettings } from "@/lib/site-settings"
 import { toAbsoluteSiteUrl } from "@/lib/site-origin"
 import { getUserDisplayName } from "@/lib/users"
@@ -30,34 +31,25 @@ function normalizeText(value: string | null | undefined) {
 
 function buildDescription(summary: string | null, content: string) {
   const normalizedSummary = normalizeText(summary)
-  if (normalizedSummary) {
-    return normalizedSummary
-  }
+  const source = normalizedSummary || getPublicPostContentText(content)
 
-  return normalizeText(getPublicPostContentText(content))
+  return source
+    .replace(/<img\b[^>]*>/gi, "")
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/```[\s\S]*?```/g, "")
+    .replace(/(^|\n)\s{0,3}(?:#{1,6}|>|[-*+] |\d+\. )/g, "$1")
+    .replace(/[\*_~`]/g, "")
     .replace(/\s+/g, " ")
+    .trim()
     .slice(0, 200)
-}
-
-function escapeHtml(value: string) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;")
 }
 
 function buildContent(summary: string | null, content: string) {
   const normalizedSummary = normalizeText(summary)
-  const plainTextContent = normalizeText(getPublicPostContentText(content))
-  const source = normalizedSummary || plainTextContent
+  const source = normalizedSummary || getPublicPostContentText(content)
 
-  return source
-    .split("\n")
-    .filter(Boolean)
-    .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
-    .join("")
+  return source.trim() ? renderMarkdown(source, []) : ""
 }
 
 async function buildDefaultChannel(): Promise<RssFeedChannel> {

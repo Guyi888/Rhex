@@ -203,7 +203,7 @@ export function SidebarNavigation({
               <div>
                 <div className="forum-page-sidebar-section-header mb-2 px-4">
                   <div className="flex items-center justify-between">
-                    <h3 className="forum-page-sidebar-section-title text-[0.8rem] font-semibold uppercase tracking-wider text-muted-foreground">兴趣节点</h3>
+                    <h3 className="forum-page-sidebar-section-title text-[0.8rem] font-semibold uppercase tracking-wider text-muted-foreground">兴趣圈子</h3>
                     <Link href="/funs" className="forum-page-sidebar-section-link text-[0.8rem] text-muted-foreground hover:text-foreground">全部</Link>
                     <div className="forum-page-sidebar-section-divider mx-auto hidden h-px w-8 bg-border" />
                   </div>
@@ -230,7 +230,7 @@ export function SidebarNavigation({
               <div>
                 <div className="forum-page-sidebar-section-header mb-2 px-4">
                   <div className="flex items-center justify-between">
-                    <h3 className="forum-page-sidebar-section-title text-[0.8rem] font-semibold uppercase tracking-wider text-muted-foreground">其他节点</h3>
+                    <h3 className="forum-page-sidebar-section-title text-[0.8rem] font-semibold uppercase tracking-wider text-muted-foreground">其他圈子</h3>
                     <Link href="/funs" className="forum-page-sidebar-section-link text-[0.8rem] text-muted-foreground hover:text-foreground">全部</Link>
                     <div className="forum-page-sidebar-section-divider mx-auto hidden h-px w-8 bg-border" />
                   </div>

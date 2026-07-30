@@ -18,8 +18,16 @@ export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings()
 
   return {
-    title: `全部节点 - ${settings.siteName}`,
-    description: `浏览 ${settings.siteName} 中的全部兴趣节点。`,
+    title: `全部圈子 - ${settings.siteName}`,
+    description: `浏览 ${settings.siteName} 中的全部兴趣圈子。`,
+    alternates: { canonical: "/funs" },
+    openGraph: {
+      title: `圈子 - ${settings.siteName}`,
+      description: `浏览 ${settings.siteName} 中的全部兴趣圈子。`,
+      type: "website",
+      url: "/funs",
+      images: [{ url: settings.siteLogoPath || settings.siteIconPath || "/icon.svg", alt: settings.siteName }],
+    },
   }
 }
 
@@ -52,8 +60,9 @@ export default async function FunsPage() {
                 <AddonSlotRenderer slot="funs.content.before" />
                 <AddonSurfaceRenderer surface="funs.content" props={{ boards, settings }}>
                   <Card>
+                    <h1 className="sr-only">{settings.siteName} - 全部圈子</h1>
                     <CardHeader>
-                      <CardTitle>全部节点</CardTitle>
+                      <CardTitle>全部圈子</CardTitle>
                     </CardHeader>
                     <CardContent className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                       {boards.map((board) => (

@@ -10,6 +10,13 @@ const postSeoSelect = {
   title: true,
   summary: true,
   content: true,
+  coverPath: true,
+} satisfies Prisma.PostSelect
+
+const sitemapPostSelect = {
+  id: true,
+  slug: true,
+  updatedAt: true,
 } satisfies Prisma.PostSelect
 
 function extractPostRouteIdentifier(slug: string) {
@@ -113,6 +120,20 @@ export async function findHomepagePosts(page: number, pageSize: number) {
     orderBy: pinnedPostOrderBy,
     skip: (page - 1) * normalizedPageSize,
     take: normalizedPageSize,
+  })
+}
+
+export function findSitemapPosts() {
+  return prisma.post.findMany({
+    where: {
+      status: { in: [...PUBLIC_READABLE_POST_STATUSES] },
+      board: { status: "ACTIVE" },
+    },
+    orderBy: [
+      { updatedAt: "desc" },
+      { id: "desc" },
+    ],
+    select: sitemapPostSelect,
   })
 }
 

@@ -62,6 +62,7 @@ import {
   getSelfServeAdsPanelData,
 } from "@/lib/self-serve-ads"
 import { toSelfServeAdConfig } from "@/lib/self-serve-ads.shared"
+import { resolveSiteShareImagePath } from "@/lib/site-branding"
 import { getSiteSettings } from "@/lib/site-settings"
 import { getZones } from "@/lib/zones"
 
@@ -86,17 +87,28 @@ interface HomeFeedPageProps {
 
 export async function generateHomeFeedMetadata(
   sort: HomeFeedSort,
+  pathname = `/${sort}`,
 ): Promise<Metadata> {
   const settings = await getSiteSettings()
   const pageTitle = HOME_FEED_LABELS[sort]
+  const shareImage = resolveSiteShareImagePath(settings.siteLogoPath, settings.siteIconPath)
 
   return {
     title: `${settings.siteName} - ${pageTitle}`,
     description: settings.siteDescription,
+    alternates: { canonical: pathname },
     openGraph: {
       title: `${settings.siteName} - ${pageTitle}`,
       description: settings.siteDescription,
       type: "website",
+      url: pathname,
+      images: [{ url: shareImage, alt: settings.siteName }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${settings.siteName} - ${pageTitle}`,
+      description: settings.siteDescription,
+      images: [shareImage],
     },
   }
 }
@@ -117,14 +129,24 @@ export async function generateAddonHomeFeedMetadata(
   const pageTitle = metadata?.title?.trim() || tab?.label || "首页"
   const pageDescription =
     metadata?.description?.trim() || tab?.description || settings.siteDescription
+  const shareImage = resolveSiteShareImagePath(settings.siteLogoPath, settings.siteIconPath)
 
   return {
     title: `${settings.siteName} - ${pageTitle}`,
     description: pageDescription,
+    alternates: { canonical: pathname },
     openGraph: {
       title: `${settings.siteName} - ${pageTitle}`,
       description: pageDescription,
       type: "website",
+      url: pathname,
+      images: [{ url: shareImage, alt: settings.siteName }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${settings.siteName} - ${pageTitle}`,
+      description: pageDescription,
+      images: [shareImage],
     },
   }
 }
@@ -341,6 +363,7 @@ export async function HomeFeedPage({
 
   const feedPanel = (
     <div className="overflow-hidden rounded-md bg-background">
+      <h1 className="sr-only">{settings.siteName} - {currentAddonTab?.label ?? (currentSort ? HOME_FEED_LABELS[currentSort] : "首页")}</h1>
       <HomeFeedTabs currentKey={currentTabKey} tabs={homeFeedTabs} />
 
       {currentAddonTab ? (

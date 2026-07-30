@@ -11,3 +11,7 @@ export function resolveSiteIconPath(siteIconPath?: string | null) {
 export function resolveSiteMarkImagePath(siteLogoPath?: string | null, siteIconPath?: string | null) {
   return normalizeAssetPath(siteLogoPath) || resolveSiteIconPath(siteIconPath)
 }
+
+export function resolveSiteShareImagePath(siteLogoPath?: string | null, siteIconPath?: string | null) {
+  return resolveSiteMarkImagePath(siteLogoPath, siteIconPath)
+}
