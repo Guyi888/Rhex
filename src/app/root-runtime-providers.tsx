@@ -43,6 +43,7 @@ function serializeCssVariables(style: CSSProperties) {
 function buildMetadataFromSettings(settings: {
   siteDescription: string
   siteIconPath?: string | null
+  siteLogoPath?: string | null
   siteName: string
   siteSeoKeywords: string | string[]
   siteSlogan: string
